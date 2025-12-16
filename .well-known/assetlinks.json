@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cursus.greffiersgparquet",
+      "sha256_cert_fingerprints": [
+        "96:07:F9:62:25:E1:23:16:14:E9:28:B8:A4:4D:65:64:2D:0F:28:7A:BF:7D:EA:A9:3D:02:23:3A:9D:54:4E:F2"
+      ]
+    }
+  }
+]
