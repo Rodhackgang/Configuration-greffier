@@ -3,7 +3,7 @@ import path from 'path';
 import { URL } from 'url';
 
 const app = express();
-const PORT = process.env.PORT || 8037;
+const PORT = process.env.PORT || 8034;
 
 // Obtention du répertoire du fichier en utilisant import.meta.url
 const __dirname = path.dirname(new URL(import.meta.url).pathname);
@@ -22,12 +22,12 @@ const redirectWithPreview = (targetUrl, getTitle, getDescription, getImage) => {
     // Construire le deep link de l'app
     let deepLinkUrl;
     if (targetUrl.includes('multijoueur')) {
-      deepLinkUrl = `cursus_greffier_sg_parquet://multijoueur`;
+      deepLinkUrl = `cursus://multijoueur`;
       if (code) {
         deepLinkUrl += `?code=${encodeURIComponent(code)}`;
       }
     } else if (targetUrl.includes('Register')) {
-      deepLinkUrl = `cursus_greffier_sg_parquet://Register`;
+      deepLinkUrl = `cursus://Register`;
       if (code) {
         deepLinkUrl += `?code=${encodeURIComponent(code)}`;
       }
@@ -54,7 +54,7 @@ const redirectWithPreview = (targetUrl, getTitle, getDescription, getImage) => {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:image" content="${image}">
-  <meta name="google-play-app" content="app-id=com.cursus.actualite">
+  <meta name="google-play-app" content="app-id=com.cursus.greffiersgparquet">
   
   <style>
     body {
@@ -171,8 +171,8 @@ const redirectWithPreview = (targetUrl, getTitle, getDescription, getImage) => {
           setTimeout(() => {
             if (!appOpened && !document.hidden) {
               // Utiliser un Intent Android comme alternative
-              const intentUrl = 'intent://' + appUrl.replace('cursus_greffier_sg_parquet://', '') + 
-                '#Intent;scheme=cursus;package=com.cursus.actualite;' +
+              const intentUrl = 'intent://' + appUrl.replace('cursus://', '') + 
+                '#Intent;scheme=cursus;package=com.cursus.greffiersgparquet;' +
                 'S.browser_fallback_url=' + encodeURIComponent(playStoreUrl) + ';end';
               window.location.href = intentUrl;
             }
@@ -218,7 +218,7 @@ const redirectWithPreview = (targetUrl, getTitle, getDescription, getImage) => {
 
 // Route de redirection vers la page de connexion
 app.get('/', (req, res) => {
-  res.redirect('https://www.cursusbf.me');
+  res.redirect('https://www.cursusbf.me/connexion.html');
 });
 
 // Routes avec redirection dynamique et code promo
